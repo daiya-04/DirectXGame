@@ -1,38 +1,37 @@
-#include "MagicBall.h"
+#include "MagicCannon.h"
 
-#include "TextureManager.h"
 #include "ColliderManager.h"
 #include "ParticleManager.h"
-#include "ModelManager.h"
 
-MagicBall::~MagicBall() {
+
+MagicCannon::~MagicCannon() {
 	DaiEngine::ColliderManager::GetInstance()->RemoveCollider(collider_.get());
 }
 
-void MagicBall::Init() {
+void MagicCannon::Init() {
 
 	worldTransform_.Init();
 
+
 	collider_ = std::make_unique<DaiEngine::SphereCollider>();
-	collider_->Init("PlayerAttack", worldTransform_, 0.3f);
+	collider_->Init("PlayerAttack", worldTransform_, 0.5f);
 	collider_->SetStayCallback([this](DaiEngine::Collider* other) {this->OnCollision(other); });
+	collider_->SetValue("Damage", damage_);
 	collider_->ColliderOff();
 	DaiEngine::ColliderManager::GetInstance()->AddCollider(collider_.get());
 
-	///エフェクト設定
 
-	trailEff_ = ParticleManager::Load("playerAttackTrail");
-	for (auto& [group, particle] : trailEff_) {
+	///エフェクト設定
+	effect_ = ParticleManager::Load("MagicCannonEff");
+	for (auto& [group, particle] : effect_) {
 		particle->particleData_.isLoop_ = false;
 	}
 
-	endEff_ = ParticleManager::Load("PlayerAttackEnd");
-
-	///
+	endEff_ = ParticleManager::Load("MagicCannonEndEff");
 
 }
 
-void MagicBall::Update() {
+void MagicCannon::Update() {
 
 	//フェーズ切り替えの初期化
 	if (phaseRequest_) {
@@ -42,16 +41,17 @@ void MagicBall::Update() {
 
 		phaseRequest_ = std::nullopt;
 	}
+
 	//フェーズ更新
 	phaseUpdateTable_[phase_]();
 
-
-	//行列計算
+	//行列更新
 	worldTransform_.UpdateMatrix();
+
 	collider_->Update();
 
 	//エフェクト更新
-	for (auto& [group, particle] : trailEff_) {
+	for (auto& [group, particle] : effect_) {
 		particle->particleData_.emitter_.translate = worldTransform_.GetWorldPos();
 		particle->Update();
 	}
@@ -61,24 +61,28 @@ void MagicBall::Update() {
 
 }
 
-void MagicBall::DrawParticle(const DaiEngine::Camera& camera) {
-	for (auto& [group, particle] : trailEff_) {
+void MagicCannon::DrawParticle(const DaiEngine::Camera& camera) {
+
+	for (auto& [group, particle] : effect_) {
 		particle->Draw(camera);
 	}
 	for (auto& [group, particle] : endEff_) {
 		particle->Draw(camera);
 	}
+
 }
 
-void MagicBall::OnCollision([[maybe_unused]] DaiEngine::Collider* other) {
+void MagicCannon::OnCollision(DaiEngine::Collider* other) {
 
 	if (other->GetTag() == "Boss") {
 		Dead();
 	}
+
 }
 
-void MagicBall::Dead() {
-	isLife_ = false;
+void MagicCannon::Dead() {
+
+	collider_->ColliderOff();
 	phaseRequest_ = Phase::kRoot;
 
 	for (auto& [group, particle] : endEff_) {
@@ -86,10 +90,9 @@ void MagicBall::Dead() {
 		particle->particleData_.emitter_.translate = worldTransform_.GetWorldPos();
 	}
 
-	collider_->ColliderOff();
 }
 
-void MagicBall::AttackStart(const Vector3& startPos, const Vector3& direction) {
+void MagicCannon::AttackStart(const Vector3& startPos, const Vector3& direction) {
 
 	worldTransform_.translation_ = startPos;
 	startPos_ = startPos;
@@ -102,23 +105,29 @@ void MagicBall::AttackStart(const Vector3& startPos, const Vector3& direction) {
 	worldTransform_.UpdateMatrix();
 }
 
-void MagicBall::RootInit() {
-	for (auto& [group, particle] : trailEff_) {
+void MagicCannon::RootInit() {
+
+	for (auto& [group, particle] : effect_) {
 		particle->particleData_.isLoop_ = false;
 	}
-}
-
-void MagicBall::RootUpdate() {
 
 }
 
-void MagicBall::ShotInit() {
-	for (auto& [group, particle] : trailEff_) {
+void MagicCannon::RootUpdate() {
+
+
+
+}
+
+void MagicCannon::ShotInit() {
+
+	for (auto& [group, particle] : effect_) {
 		particle->particleData_.isLoop_ = true;
 	}
+
 }
 
-void MagicBall::ShotUpdate() {
+void MagicCannon::ShotUpdate() {
 	//移動
 	worldTransform_.translation_ += velocity_;
 
@@ -126,4 +135,5 @@ void MagicBall::ShotUpdate() {
 	if ((worldTransform_.GetWorldPos() - startPos_).Length() >= firingRange_) {
 		Dead();
 	}
+
 }

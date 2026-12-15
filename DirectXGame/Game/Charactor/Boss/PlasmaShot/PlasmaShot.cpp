@@ -14,10 +14,12 @@ void PlasmaShot::Init() {
 
 	std::shared_ptr<DaiEngine::Model> model = DaiEngine::ModelManager::LoadOBJ("PlasmaBall");
 	obj_.reset(DaiEngine::Object3d::Create(model));
+	obj_->SetAplha(0.6f);
 
 	collider_ = std::make_unique<DaiEngine::SphereCollider>();
 	collider_->Init("BossAttack", obj_->worldTransform_, 0.5f);
 	collider_->SetStayCallback([this](DaiEngine::Collider* other) {this->OnCollision(other); });
+	collider_->SetValue("Damage", damage_);
 	DaiEngine::ColliderManager::GetInstance()->AddCollider(collider_.get());
 
 	///エフェクト設定

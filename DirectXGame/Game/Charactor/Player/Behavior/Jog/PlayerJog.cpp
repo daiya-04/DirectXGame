@@ -8,7 +8,7 @@ void PlayerJog::Init() {
 
 	assert(player_);
 
-	player_->SetAnimation(Player::Action::Jogging);
+	player_->SetAnimation(Player::Action::kJogging);
 	player_->GetFollowCamera()->SetDashFlag(false);
 	player_->SetSpeed(speed_);
 
@@ -25,18 +25,17 @@ void PlayerJog::Update() {
 	}
 
 	//攻撃
-	if (DaiEngine::Input::GetInstance()->TriggerButton(DaiEngine::Input::Button::X)) {
-		player_->ChangeBehavior("Attack");
+	if (player_->AttackCommand()) {
 		return;
 	}
 
 	//ダッシュ
-	if (DaiEngine::Input::GetInstance()->TriggerButton(DaiEngine::Input::Button::A) && player_->IsDash()) {
+	if (DaiEngine::Input::GetInstance()->TriggerButton(DaiEngine::Input::Button::B) && player_->IsDash()) {
 		player_->ChangeBehavior("Dash");
 	}
 	
 	//回避
-	if (DaiEngine::Input::GetInstance()->TriggerButton(DaiEngine::Input::Button::B) && player_->IsAvoid()) {
+	if (DaiEngine::Input::GetInstance()->TriggerButton(DaiEngine::Input::Button::A) && player_->IsAvoid()) {
 		player_->ChangeBehavior("Avoid");
 	}
 

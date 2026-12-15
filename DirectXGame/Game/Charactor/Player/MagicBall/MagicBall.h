@@ -18,7 +18,7 @@
 
 //プレイヤー攻撃クラス
 class MagicBall : public BaseAttack {
-public:
+private:
 
 	enum class Phase {
 		//通常
@@ -26,8 +26,6 @@ public:
 		//発車
 		kShot,
 	};
-
-private:
 
 	Phase phase_ = Phase::kRoot;
 	std::optional<Phase> phaseRequest_ = Phase::kRoot;
@@ -118,6 +116,8 @@ private:
 
 	//射程
 	float firingRange_ = 20.0f;
+
+	int32_t damage_ = 1;
 
 };
 

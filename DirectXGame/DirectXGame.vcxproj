@@ -5,6 +5,10 @@
       <Configuration>Debug</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
+    <ProjectConfiguration Include="Demo|x64">
+      <Configuration>Demo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Release|x64">
       <Configuration>Release</Configuration>
       <Platform>x64</Platform>
@@ -31,6 +35,13 @@
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Demo|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
   </ImportGroup>
@@ -40,6 +51,9 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Demo|x64'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
@@ -53,17 +67,22 @@
     <IntDir>$(SolutionDir)..\Generated\Obj\$(ProjectName)\$(Configuration)\</IntDir>
     <OutDir>$(SolutionDir)..\Generated\Outputs\$(Configuration)\</OutDir>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Demo|x64'">
+    <IncludePath>$(SolutionDir)externals\DirectXTex;$(SolutionDir)externals\imgui;$(SolutionDir)externals\nlohmann;$(SolutionDir)externals\assimp;$(SolutionDir)externals\assimp;$(IncludePath)</IncludePath>
+    <IntDir>$(SolutionDir)..\Generated\Obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <OutDir>$(SolutionDir)..\Generated\Outputs\$(Configuration)\</OutDir>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <WarningLevel>Level4</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;USE_IMGUI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <TreatWarningAsError>true</TreatWarningAsError>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)externals\assimp\include;$(ProjectDir)Engine\Base;$(ProjectDir)Engine\BaseScene;$(ProjectDir)Engine\2d;$(ProjectDir)Engine\3d;$(ProjectDir)Engine\Camera;$(ProjectDir)Engine\DebugText;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\3d\Particle;$(ProjectDir)Engine\3d\Light;$(ProjectDir)Engine\3d\Model;$(ProjectDir)Engine\3d\Animation;$(ProjectDir)Engine\Framework;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Collision\Collider;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Loader;$(ProjectDir)Engine\Easing;$(ProjectDir)Engine\GraphicsPipeline;$(ProjectDir)Engine\ComputePipeline;$(ProjectDir)Engine\PostEffect;$(ProjectDir)Engine\Line;$(ProjectDir)Game\;$(ProjectDir)Game\Effects;$(ProjectDir)Game\Scene;$(ProjectDir)Game\Scene\DebugTestScene;$(ProjectDir)Game\Scene\GameScene;$(ProjectDir)Game\Scene\GameScene\State;$(ProjectDir)Game\Scene\GameScene\State\Battle;$(ProjectDir)Game\Scene\GameScene\State\BossDead;$(ProjectDir)Game\Scene\GameScene\State\PlayerDead;$(ProjectDir)Game\Scene\GameScene\State\Clear;$(ProjectDir)Game\Scene\GameScene\State\GameOver;$(ProjectDir)Game\Scene\TitleScene;$(ProjectDir)Game\GameObject;$(ProjectDir)Game\Charactor;$(ProjectDir)Game\Charactor\Player;$(ProjectDir)Game\Charactor\Player\MasicBall;$(ProjectDir)Game\Charactor\Player\GroundBurst;$(ProjectDir)Game\Charactor\Player\Behavior;$(ProjectDir)Game\Charactor\Player\Behavior\Attack;$(ProjectDir)Game\Charactor\Player\Behavior\Dash;$(ProjectDir)Game\Charactor\Player\Behavior\Dead;$(ProjectDir)Game\Charactor\Player\Behavior\Idel;$(ProjectDir)Game\Charactor\Player\Behavior\Jog;$(ProjectDir)Game\Charactor\Player\Behavior\KnockBack;$(ProjectDir)Game\Charactor\Player\Behavior\Avoid;$(ProjectDir)Game\Charactor\Player\State;$(ProjectDir)Game\Charactor\Player\State\BurnState;$(ProjectDir)Game\Charactor\Player\State\ChilledState;$(ProjectDir)Game\Charactor\Player\State\NormalState;$(ProjectDir)Game\Charactor\Boss;$(ProjectDir)Game\Charactor\Boss\ElementBall;$(ProjectDir)Game\Charactor\Boss\Icicle;$(ProjectDir)Game\Charactor\Boss\PlasmaShot;$(ProjectDir)Game\Charactor\Boss\GroundFlare;$(ProjectDir)Game\Charactor\Boss\IceImpact;$(ProjectDir)Game\Charactor\Boss\Behavior;$(ProjectDir)Game\Charactor\Boss\Behavior\Appear;$(ProjectDir)Game\Charactor\Boss\Behavior\Attack;$(ProjectDir)Game\Charactor\Boss\Behavior\Dead;$(ProjectDir)Game\Charactor\Boss\Behavior\Idel;$(ProjectDir)Game\Charactor\Boss\Behavior\Move;$(ProjectDir)Game\Charactor\Player\Behavior;$(ProjectDir)Game\Charactor\Player\Behavior\KnockBack;$(ProjectDir)Game\Charactor\Player\Behavior\Attack;$(ProjectDir)Game\Charactor\Player\Behavior\Idel;$(ProjectDir)Game\Charactor\Player\Behavior\Dash;$(ProjectDir)Game\Charactor\Player\Behavior\Jog;$(ProjectDir)Game\Charactor\Player\Behavior\Dead;$(ProjectDir)Game\Charactor\Boss;$(ProjectDir)Game\Charactor\Boss\Icicle;$(ProjectDir)Game\Charactor\Boss\PlasmaShot;$(ProjectDir)Game\Charactor\Boss\ElementBall;$(ProjectDir)Game\Charactor\Boss\Behavior;$(ProjectDir)Game\Charactor\Boss\Behavior\Idel;$(ProjectDir)Game\Charactor\Boss\Behavior\Attack;$(ProjectDir)Game\Charactor\Boss\Behavior\Dead;$(ProjectDir)Game\Charactor\Boss\Behavior\Appear;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)externals\assimp\include;$(ProjectDir)Engine\Base;$(ProjectDir)Engine\BaseScene;$(ProjectDir)Engine\2d;$(ProjectDir)Engine\3d;$(ProjectDir)Engine\Camera;$(ProjectDir)Engine\DebugText;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\3d\Particle;$(ProjectDir)Engine\3d\Light;$(ProjectDir)Engine\3d\Model;$(ProjectDir)Engine\3d\Animation;$(ProjectDir)Engine\Framework;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Collision\Collider;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Loader;$(ProjectDir)Engine\Easing;$(ProjectDir)Engine\GraphicsPipeline;$(ProjectDir)Engine\ComputePipeline;$(ProjectDir)Engine\PostEffect;$(ProjectDir)Engine\Line;$(ProjectDir)Game\;$(ProjectDir)Game\Effects;$(ProjectDir)Game\Scene;$(ProjectDir)Game\Scene\DebugTestScene;$(ProjectDir)Game\Scene\GameScene;$(ProjectDir)Game\Scene\GameScene\State;$(ProjectDir)Game\Scene\GameScene\State\Battle;$(ProjectDir)Game\Scene\GameScene\State\BossDead;$(ProjectDir)Game\Scene\GameScene\State\PlayerDead;$(ProjectDir)Game\Scene\GameScene\State\Clear;$(ProjectDir)Game\Scene\GameScene\State\GameOver;$(ProjectDir)Game\Scene\TitleScene;$(ProjectDir)Game\GameObject;$(ProjectDir)Game\Charactor;$(ProjectDir)Game\Charactor\Player;$(ProjectDir)Game\Charactor\Player\MagicBall;$(ProjectDir)Game\Charactor\Player\GroundBurst;$(ProjectDir)Game\Charactor\Player\MagicCannon;$(ProjectDir)Game\Charactor\Player\Behavior;$(ProjectDir)Game\Charactor\Player\Behavior\Attack;$(ProjectDir)Game\Charactor\Player\Behavior\ChargeAttack;$(ProjectDir)Game\Charactor\Player\Behavior\Dash;$(ProjectDir)Game\Charactor\Player\Behavior\Dead;$(ProjectDir)Game\Charactor\Player\Behavior\Idel;$(ProjectDir)Game\Charactor\Player\Behavior\Jog;$(ProjectDir)Game\Charactor\Player\Behavior\KnockBack;$(ProjectDir)Game\Charactor\Player\Behavior\Avoid;$(ProjectDir)Game\Charactor\Player\State;$(ProjectDir)Game\Charactor\Player\State\BurnState;$(ProjectDir)Game\Charactor\Player\State\ChilledState;$(ProjectDir)Game\Charactor\Player\State\NormalState;$(ProjectDir)Game\Charactor\Boss;$(ProjectDir)Game\Charactor\Boss\ElementBall;$(ProjectDir)Game\Charactor\Boss\Icicle;$(ProjectDir)Game\Charactor\Boss\PlasmaShot;$(ProjectDir)Game\Charactor\Boss\GroundFlare;$(ProjectDir)Game\Charactor\Boss\IceImpact;$(ProjectDir)Game\Charactor\Boss\Behavior;$(ProjectDir)Game\Charactor\Boss\Behavior\Appear;$(ProjectDir)Game\Charactor\Boss\Behavior\Attack;$(ProjectDir)Game\Charactor\Boss\Behavior\Dead;$(ProjectDir)Game\Charactor\Boss\Behavior\Idel;$(ProjectDir)Game\Charactor\Boss\Behavior\Move;$(ProjectDir)Game\Charactor\Player\Behavior;$(ProjectDir)Game\Charactor\Player\Behavior\KnockBack;$(ProjectDir)Game\Charactor\Player\Behavior\Attack;$(ProjectDir)Game\Charactor\Player\Behavior\Idel;$(ProjectDir)Game\Charactor\Player\Behavior\Dash;$(ProjectDir)Game\Charactor\Player\Behavior\Jog;$(ProjectDir)Game\Charactor\Player\Behavior\Dead;$(ProjectDir)Game\Charactor\Boss;$(ProjectDir)Game\Charactor\Boss\Icicle;$(ProjectDir)Game\Charactor\Boss\PlasmaShot;$(ProjectDir)Game\Charactor\Boss\ElementBall;$(ProjectDir)Game\Charactor\Boss\Behavior;$(ProjectDir)Game\Charactor\Boss\Behavior\Idel;$(ProjectDir)Game\Charactor\Boss\Behavior\Attack;$(ProjectDir)Game\Charactor\Boss\Behavior\Dead;$(ProjectDir)Game\Charactor\Boss\Behavior\Appear;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -91,7 +110,37 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <TreatWarningAsError>true</TreatWarningAsError>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)externals\assimp\include;$(ProjectDir)Engine\Base;$(ProjectDir)Engine\BaseScene;$(ProjectDir)Engine\2d;$(ProjectDir)Engine\3d;$(ProjectDir)Engine\Camera;$(ProjectDir)Engine\DebugText;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\3d\Particle;$(ProjectDir)Engine\3d\Light;$(ProjectDir)Engine\3d\Model;$(ProjectDir)Engine\3d\Animation;$(ProjectDir)Engine\Framework;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Collision\Collider;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Loader;$(ProjectDir)Engine\Easing;$(ProjectDir)Engine\GraphicsPipeline;$(ProjectDir)Engine\ComputePipeline;$(ProjectDir)Engine\PostEffect;$(ProjectDir)Engine\Line;$(ProjectDir)Game\;$(ProjectDir)Game\Effects;$(ProjectDir)Game\Scene;$(ProjectDir)Game\Scene\DebugTestScene;$(ProjectDir)Game\Scene\GameScene;$(ProjectDir)Game\Scene\GameScene\State;$(ProjectDir)Game\Scene\GameScene\State\Battle;$(ProjectDir)Game\Scene\GameScene\State\BossDead;$(ProjectDir)Game\Scene\GameScene\State\PlayerDead;$(ProjectDir)Game\Scene\GameScene\State\Clear;$(ProjectDir)Game\Scene\GameScene\State\GameOver;$(ProjectDir)Game\Scene\TitleScene;$(ProjectDir)Game\GameObject;$(ProjectDir)Game\Charactor;$(ProjectDir)Game\Charactor\Player;$(ProjectDir)Game\Charactor\Player\MasicBall;$(ProjectDir)Game\Charactor\Player\GroundBurst;$(ProjectDir)Game\Charactor\Player\Behavior;$(ProjectDir)Game\Charactor\Player\Behavior\Attack;$(ProjectDir)Game\Charactor\Player\Behavior\Dash;$(ProjectDir)Game\Charactor\Player\Behavior\Dead;$(ProjectDir)Game\Charactor\Player\Behavior\Idel;$(ProjectDir)Game\Charactor\Player\Behavior\Jog;$(ProjectDir)Game\Charactor\Player\Behavior\KnockBack;$(ProjectDir)Game\Charactor\Player\Behavior\Avoid;$(ProjectDir)Game\Charactor\Player\State;$(ProjectDir)Game\Charactor\Player\State\BurnState;$(ProjectDir)Game\Charactor\Player\State\ChilledState;$(ProjectDir)Game\Charactor\Player\State\NormalState;$(ProjectDir)Game\Charactor\Boss;$(ProjectDir)Game\Charactor\Boss\ElementBall;$(ProjectDir)Game\Charactor\Boss\Icicle;$(ProjectDir)Game\Charactor\Boss\PlasmaShot;$(ProjectDir)Game\Charactor\Boss\GroundFlare;$(ProjectDir)Game\Charactor\Boss\IceImpact;$(ProjectDir)Game\Charactor\Boss\Behavior;$(ProjectDir)Game\Charactor\Boss\Behavior\Appear;$(ProjectDir)Game\Charactor\Boss\Behavior\Attack;$(ProjectDir)Game\Charactor\Boss\Behavior\Dead;$(ProjectDir)Game\Charactor\Boss\Behavior\Idel;$(ProjectDir)Game\Charactor\Boss\Behavior\Move;$(ProjectDir)Game\Charactor\Boss;$(ProjectDir)Game\Charactor\Boss\Icicle;$(ProjectDir)Game\Charactor\Boss\PlasmaShot;$(ProjectDir)Game\Charactor\Boss\ElementBall;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)externals\assimp\include;$(ProjectDir)Engine\Base;$(ProjectDir)Engine\BaseScene;$(ProjectDir)Engine\2d;$(ProjectDir)Engine\3d;$(ProjectDir)Engine\Camera;$(ProjectDir)Engine\DebugText;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\3d\Particle;$(ProjectDir)Engine\3d\Light;$(ProjectDir)Engine\3d\Model;$(ProjectDir)Engine\3d\Animation;$(ProjectDir)Engine\Framework;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Collision\Collider;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Loader;$(ProjectDir)Engine\Easing;$(ProjectDir)Engine\GraphicsPipeline;$(ProjectDir)Engine\ComputePipeline;$(ProjectDir)Engine\PostEffect;$(ProjectDir)Engine\Line;$(ProjectDir)Game\;$(ProjectDir)Game\Effects;$(ProjectDir)Game\Scene;$(ProjectDir)Game\Scene\DebugTestScene;$(ProjectDir)Game\Scene\GameScene;$(ProjectDir)Game\Scene\GameScene\State;$(ProjectDir)Game\Scene\GameScene\State\Battle;$(ProjectDir)Game\Scene\GameScene\State\BossDead;$(ProjectDir)Game\Scene\GameScene\State\PlayerDead;$(ProjectDir)Game\Scene\GameScene\State\Clear;$(ProjectDir)Game\Scene\GameScene\State\GameOver;$(ProjectDir)Game\Scene\TitleScene;$(ProjectDir)Game\GameObject;$(ProjectDir)Game\Charactor;$(ProjectDir)Game\Charactor\Player;$(ProjectDir)Game\Charactor\Player\MagicBall;$(ProjectDir)Game\Charactor\Player\GroundBurst;$(ProjectDir)Game\Charactor\Player\MagicCannon;$(ProjectDir)Game\Charactor\Player\Behavior;$(ProjectDir)Game\Charactor\Player\Behavior\Attack;$(ProjectDir)Game\Charactor\Player\Behavior\ChargeAttack;$(ProjectDir)Game\Charactor\Player\Behavior\Dash;$(ProjectDir)Game\Charactor\Player\Behavior\Dead;$(ProjectDir)Game\Charactor\Player\Behavior\Idel;$(ProjectDir)Game\Charactor\Player\Behavior\Jog;$(ProjectDir)Game\Charactor\Player\Behavior\KnockBack;$(ProjectDir)Game\Charactor\Player\Behavior\Avoid;$(ProjectDir)Game\Charactor\Player\State;$(ProjectDir)Game\Charactor\Player\State\BurnState;$(ProjectDir)Game\Charactor\Player\State\ChilledState;$(ProjectDir)Game\Charactor\Player\State\NormalState;$(ProjectDir)Game\Charactor\Boss;$(ProjectDir)Game\Charactor\Boss\ElementBall;$(ProjectDir)Game\Charactor\Boss\Icicle;$(ProjectDir)Game\Charactor\Boss\PlasmaShot;$(ProjectDir)Game\Charactor\Boss\GroundFlare;$(ProjectDir)Game\Charactor\Boss\IceImpact;$(ProjectDir)Game\Charactor\Boss\Behavior;$(ProjectDir)Game\Charactor\Boss\Behavior\Appear;$(ProjectDir)Game\Charactor\Boss\Behavior\Attack;$(ProjectDir)Game\Charactor\Boss\Behavior\Dead;$(ProjectDir)Game\Charactor\Boss\Behavior\Idel;$(ProjectDir)Game\Charactor\Boss\Behavior\Move;$(ProjectDir)Game\Charactor\Boss;$(ProjectDir)Game\Charactor\Boss\Icicle;$(ProjectDir)Game\Charactor\Boss\PlasmaShot;$(ProjectDir)Game\Charactor\Boss\ElementBall;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <TreatLinkerWarningAsErrors>true</TreatLinkerWarningAsErrors>
+      <AdditionalOptions>/ignore:4049 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalLibraryDirectories>$(ProjectDir)externals\assimp\lib\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>assimp-vc143-mt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxcompiler.dll" "$(TargetDir)dxcompiler.dll"
+copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dxil.dll"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Demo|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;USE_IMGUI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)externals\assimp\include;$(ProjectDir)Engine\Base;$(ProjectDir)Engine\BaseScene;$(ProjectDir)Engine\2d;$(ProjectDir)Engine\3d;$(ProjectDir)Engine\Camera;$(ProjectDir)Engine\DebugText;$(ProjectDir)Engine\Input;$(ProjectDir)Engine\Math;$(ProjectDir)Engine\3d\Particle;$(ProjectDir)Engine\3d\Light;$(ProjectDir)Engine\3d\Model;$(ProjectDir)Engine\3d\Animation;$(ProjectDir)Engine\Framework;$(ProjectDir)Engine\Collision;$(ProjectDir)Engine\Collision\Collider;$(ProjectDir)Engine\Audio;$(ProjectDir)Engine\Loader;$(ProjectDir)Engine\Easing;$(ProjectDir)Engine\GraphicsPipeline;$(ProjectDir)Engine\ComputePipeline;$(ProjectDir)Engine\PostEffect;$(ProjectDir)Engine\Line;$(ProjectDir)Game\;$(ProjectDir)Game\Effects;$(ProjectDir)Game\Scene;$(ProjectDir)Game\Scene\DebugTestScene;$(ProjectDir)Game\Scene\GameScene;$(ProjectDir)Game\Scene\GameScene\State;$(ProjectDir)Game\Scene\GameScene\State\Battle;$(ProjectDir)Game\Scene\GameScene\State\BossDead;$(ProjectDir)Game\Scene\GameScene\State\PlayerDead;$(ProjectDir)Game\Scene\GameScene\State\Clear;$(ProjectDir)Game\Scene\GameScene\State\GameOver;$(ProjectDir)Game\Scene\TitleScene;$(ProjectDir)Game\GameObject;$(ProjectDir)Game\Charactor;$(ProjectDir)Game\Charactor\Player;$(ProjectDir)Game\Charactor\Player\MagicBall;$(ProjectDir)Game\Charactor\Player\GroundBurst;$(ProjectDir)Game\Charactor\Player\MagicCannon;$(ProjectDir)Game\Charactor\Player\Behavior;$(ProjectDir)Game\Charactor\Player\Behavior\Attack;$(ProjectDir)Game\Charactor\Player\Behavior\ChargeAttack;$(ProjectDir)Game\Charactor\Player\Behavior\Dash;$(ProjectDir)Game\Charactor\Player\Behavior\Dead;$(ProjectDir)Game\Charactor\Player\Behavior\Idel;$(ProjectDir)Game\Charactor\Player\Behavior\Jog;$(ProjectDir)Game\Charactor\Player\Behavior\KnockBack;$(ProjectDir)Game\Charactor\Player\Behavior\Avoid;$(ProjectDir)Game\Charactor\Player\State;$(ProjectDir)Game\Charactor\Player\State\BurnState;$(ProjectDir)Game\Charactor\Player\State\ChilledState;$(ProjectDir)Game\Charactor\Player\State\NormalState;$(ProjectDir)Game\Charactor\Boss;$(ProjectDir)Game\Charactor\Boss\ElementBall;$(ProjectDir)Game\Charactor\Boss\Icicle;$(ProjectDir)Game\Charactor\Boss\PlasmaShot;$(ProjectDir)Game\Charactor\Boss\GroundFlare;$(ProjectDir)Game\Charactor\Boss\IceImpact;$(ProjectDir)Game\Charactor\Boss\Behavior;$(ProjectDir)Game\Charactor\Boss\Behavior\Appear;$(ProjectDir)Game\Charactor\Boss\Behavior\Attack;$(ProjectDir)Game\Charactor\Boss\Behavior\Dead;$(ProjectDir)Game\Charactor\Boss\Behavior\Idel;$(ProjectDir)Game\Charactor\Boss\Behavior\Move;$(ProjectDir)Game\Charactor\Boss;$(ProjectDir)Game\Charactor\Boss\Icicle;$(ProjectDir)Game\Charactor\Boss\PlasmaShot;$(ProjectDir)Game\Charactor\Boss\ElementBall;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -110,6 +159,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Game\GameTime.cpp" />
     <ClCompile Include="Game\Charactor\Player\State\ChilledState\ChilledState.cpp" />
     <ClCompile Include="Game\Charactor\Player\State\BurnState\BurnState.cpp" />
     <ClCompile Include="Game\Charactor\Player\Behavior\Avoid\PlayerAvoid.cpp" />
@@ -166,6 +216,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Game\Charactor\HP.cpp" />
     <ClCompile Include="Game\Charactor\Boss\IceImpact\IceImpact.cpp" />
     <ClCompile Include="Game\Charactor\Boss\IceImpact\IceImpactManager.cpp" />
+    <ClCompile Include="Game\Charactor\Player\MagicCannon\MagicCannon.cpp" />
+    <ClCompile Include="Game\Charactor\Player\MagicCannon\MagicCannonManager.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Engine\3d\Model\ModelManager.cpp" />
     <ClCompile Include="Engine\3d\Object3d.cpp" />
@@ -187,7 +239,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\3d\Material.cpp" />
     <ClCompile Include="Engine\3d\Mesh.cpp" />
     <ClCompile Include="Engine\PostEffect\OutLine.cpp" />
-    <ClCompile Include="Game\Charactor\Player\MasicBall\MagicBall.cpp" />
+    <ClCompile Include="Game\Charactor\Player\MagicBall\MagicBall.cpp" />
     <ClCompile Include="Game\Charactor\Boss\PlasmaShot\PlasmaShot.cpp" />
     <ClCompile Include="Game\Charactor\Boss\PlasmaShot\PlasmaShotManager.cpp" />
     <ClCompile Include="Game\GameObject\Rock.cpp" />
@@ -215,11 +267,13 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Engine\Collision\Collider\OBBCollider.cpp" />
     <ClCompile Include="Engine\Collision\Collider\SphereCollider.cpp" />
     <ClCompile Include="Game\Scene\GameScene\State\PlayerDead\PlayerDeadState.cpp" />
-    <ClCompile Include="Game\Charactor\Player\MasicBall\MagicBallManager.cpp" />
+    <ClCompile Include="Game\Charactor\Player\MagicBall\MagicBallManager.cpp" />
     <ClCompile Include="Game\Charactor\Player\Stamina.cpp" />
     <ClCompile Include="Game\Charactor\Player\State\NormalState\NormalState.cpp" />
+    <ClCompile Include="Game\Charactor\Player\Behavior\ChargeAttack\PlayerChargeAttack.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Game\GameTime.h" />
     <ClInclude Include="Game\Charactor\Player\State\ChilledState\ChilledState.h" />
     <ClInclude Include="Game\Charactor\Player\State\BurnState\BurnState.h" />
     <ClInclude Include="Game\Charactor\Player\Behavior\Avoid\PlayerAvoid.h" />
@@ -296,7 +350,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Engine\3d\Mesh.h" />
     <ClInclude Include="Engine\PostEffect\OutLine.h" />
     <ClInclude Include="Engine\PostEffect\HSVFilter.h" />
-    <ClInclude Include="Game\Charactor\Player\MasicBall\MagicBall.h" />
+    <ClInclude Include="Game\Charactor\Player\MagicBall\MagicBall.h" />
     <ClInclude Include="Game\Charactor\Boss\GroundFlare\GroundFlare.h" />
     <ClInclude Include="Game\Charactor\Boss\Icicle\Icicle.h" />
     <ClInclude Include="Game\Charactor\Boss\Icicle\IcicleManager.h" />
@@ -336,7 +390,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Game\Charactor\Player\GroundBurst\GroundBurst.h" />
     <ClInclude Include="Game\Charactor\Player\LockOn.h" />
     <ClInclude Include="Game\Charactor\Boss\GroundFlare\GroundFlareManager.h" />
-    <ClInclude Include="Game\Charactor\Player\MasicBall\MagicBallManager.h" />
+    <ClInclude Include="Game\Charactor\Player\MagicBall\MagicBallManager.h" />
     <ClInclude Include="Game\Charactor\Player\GroundBurst\GroundBurstManager.h" />
     <ClInclude Include="Engine\Base\RandomEngine.h" />
     <ClInclude Include="Game\Charactor\HP.h" />
@@ -345,6 +399,9 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Game\Charactor\Player\Stamina.h" />
     <ClInclude Include="Game\Charactor\Player\State\IPlayerState.h" />
     <ClInclude Include="Game\Charactor\Player\State\NormalState\NormalState.h" />
+    <ClInclude Include="Game\Charactor\Player\Behavior\ChargeAttack\PlayerChargeAttack.h" />
+    <ClInclude Include="Game\Charactor\Player\MagicCannon\MagicCannon.h" />
+    <ClInclude Include="Game\Charactor\Player\MagicCannon\MagicCannonManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="externals\DirectXTex\DirectXTex_Desktop_2022_Win10.vcxproj">

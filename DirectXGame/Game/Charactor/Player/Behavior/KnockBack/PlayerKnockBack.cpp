@@ -9,7 +9,7 @@ void PlayerKnockBack::Init() {
 
 	assert(player_);
 
-	player_->SetAnimation(Player::Action::KnockBack,false);
+	player_->SetAnimation(Player::Action::kKnockBack,false);
 	player_->GetNowAnimation().SetAnimationSpeed(attackAnimeSpeed_);
 	player_->SetDirection(player_->GetKnockBackBaseDict().Normalize());
 
@@ -25,20 +25,11 @@ void PlayerKnockBack::Update() {
 
 	if (!player_->GetNowAnimation().IsPlaying()) {
 		//スティック入力がされたままだったらJogStateへ
-		if (DaiEngine::Input::GetInstance()->TiltLStick(DaiEngine::Input::Stick::All)) {
-			if (DaiEngine::Input::GetInstance()->PushButton(DaiEngine::Input::Button::A) && player_->IsDash()) {
-				player_->ChangeBehavior("Dash");
-			}
-			else {
-				player_->ChangeBehavior("Jog");
-			}
-		}else {
-			player_->ChangeBehavior("Idel");
-		}
+		player_->DecideMoveBehavior();
 	}
 
 	if (++timer_ >= avoidCoolTime_) {
-		if (DaiEngine::Input::GetInstance()->TriggerButton(DaiEngine::Input::Button::B) && player_->IsAvoid()) {
+		if (DaiEngine::Input::GetInstance()->TriggerButton(DaiEngine::Input::Button::A) && player_->IsAvoid()) {
 			player_->ChangeBehavior("Avoid");
 		}
 	}

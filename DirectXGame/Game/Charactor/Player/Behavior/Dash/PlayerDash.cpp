@@ -8,7 +8,7 @@ void PlayerDash::Init() {
 
 	assert(player_);
 
-	player_->SetAnimation(Player::Action::Dash);
+	player_->SetAnimation(Player::Action::kDash);
 	player_->GetFollowCamera()->SetDashFlag(true);
 	player_->SetSpeed(dashSpeed_);
 
@@ -19,14 +19,13 @@ void PlayerDash::Init() {
 void PlayerDash::Update() {
 	
 	//攻撃
-	if (DaiEngine::Input::GetInstance()->TriggerButton(DaiEngine::Input::Button::X)) {
+	if (player_->AttackCommand()) {
 		player_->GetFollowCamera()->SetDashFlag(false);
-		player_->ChangeBehavior("Attack");
 		return;
 	}
 
 	//回避
-	if (DaiEngine::Input::GetInstance()->TriggerButton(DaiEngine::Input::Button::B) && player_->IsAvoid()) {
+	if (DaiEngine::Input::GetInstance()->TriggerButton(DaiEngine::Input::Button::A) && player_->IsAvoid()) {
 		player_->ChangeBehavior("Avoid");
 		return;
 	}

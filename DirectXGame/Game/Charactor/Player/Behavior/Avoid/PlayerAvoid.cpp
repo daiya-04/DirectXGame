@@ -9,8 +9,17 @@ void PlayerAvoid::Init() {
 
 	assert(player_);
 
-	player_->SetAnimation(Player::Action::Avoid,false);
+	player_->SetAnimation(Player::Action::kAvoid,false);
 	player_->GetNowAnimation().SetAnimationSpeed(1.0f / 30.0f);
+
+	if (DaiEngine::Input::GetInstance()->TiltLStick(DaiEngine::Input::Stick::All)) {
+		//移動ベクトル
+		Vector3 move{};
+		move = DaiEngine::Input::GetInstance()->GetMoveXZ();
+		move = (move / SHRT_MAX);
+		move = TransformNormal(move, GetRotateYMatrix(player_->GetFollowCamera()->GetRotateMat()));
+		player_->SetDirection(move.Normalize());
+	}
 	
 	Vector3 zeroVector{};
 	if (player_->GetDirection() == zeroVector) {
@@ -34,7 +43,7 @@ void PlayerAvoid::Update() {
 
 	if (!player_->GetNowAnimation().IsPlaying()) {
 		if (DaiEngine::Input::GetInstance()->TiltLStick(DaiEngine::Input::Stick::All)) {
-			if (DaiEngine::Input::GetInstance()->PushButton(DaiEngine::Input::Button::A)) {
+			if (DaiEngine::Input::GetInstance()->PushButton(DaiEngine::Input::Button::B)) {
 				player_->ChangeBehavior("Dash");
 			}else {
 				player_->ChangeBehavior("Jog");

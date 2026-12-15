@@ -29,11 +29,11 @@ void DebugTestScene::Init() {
 
 	humanModel_ = DaiEngine::ModelManager::LoadGLTF("Skin");
 	standingModel_ = DaiEngine::ModelManager::LoadGLTF("Standing");
-	sneakModel_ = DaiEngine::ModelManager::LoadGLTF("Running");
+	sneakModel_ = DaiEngine::ModelManager::LoadGLTF("Charge");
 	model_ = DaiEngine::ModelManager::LoadOBJ("Rock");
 
 	skyBoxTex_ = DaiEngine::TextureManager::Load("skyBox.dds");
-	tex_ = DaiEngine::TextureManager::Load("test.png");
+	tex_ = DaiEngine::TextureManager::Load("Clear_text.png");
 	burnScarsTex_ = DaiEngine::TextureManager::Load("BurnScars.png");
 
 	skyBox_.reset(DaiEngine::SkyBox::Create(skyBoxTex_));
@@ -47,7 +47,7 @@ void DebugTestScene::Init() {
 	obj_.reset(DaiEngine::Object3d::Create(model_));
 	obj_->worldTransform_.rotation_.y = 3.14f;
 
-	sprite_.reset(DaiEngine::Sprite::Create(tex_, { 640.0f,360.0f }));
+	sprite_.reset(DaiEngine::Sprite::Create(tex_, { 670.0f,200.0f }));
 	
 	dissolve_ = Dissolve::GetInstance();
 	dissolve_->Init();
@@ -68,7 +68,8 @@ void DebugTestScene::Init() {
 
 	effect_ = ParticleManager::Load("FireBallImpact");
 
-
+	gameTime_ = std::make_unique<GameTime>();
+	gameTime_->Init();
 	
 }
 
@@ -111,6 +112,9 @@ void DebugTestScene::Update() {
 	}
 
 	ParticleEditor::GetInstance()->Update();
+
+	gameTime_->Update();
+	gameTime_->PrepareTime();
 
 	human_->worldTransform_.UpdateMatrix();
 	animation_.Play(skeleton_);
@@ -181,7 +185,9 @@ void DebugTestScene::DrawParticle() {
 
 void DebugTestScene::DrawUI() {
 
-
+	DaiEngine::Sprite::preDraw();
+	//sprite_->Draw();
+	//gameTime_->Draw();
 
 }
 
@@ -204,7 +210,7 @@ void DebugTestScene::DrawRenderTexture() {
 }
 
 void DebugTestScene::DebugGUI() {
-#ifdef _DEBUG
+#ifdef USE_IMGUI
 	ImGui::Begin("camera");
 
 	ImGui::DragFloat3("pos", &camera_.translation_.x, 0.01f);
@@ -212,6 +218,9 @@ void DebugTestScene::DebugGUI() {
 
 	ImGui::End();
 
+#endif // _DEBUG
+
+#ifdef _DEBUG
 	ImGui::Begin("object");
 
 	ImGui::DragFloat3("rotate", &human_->worldTransform_.rotation_.x, 0.01f);
@@ -234,5 +243,16 @@ void DebugTestScene::DebugGUI() {
 
 	ImGui::End();
 
+	Vector2 pos = sprite_->GetPosition();
+
+	ImGui::Begin("clear_text");
+
+	ImGui::DragFloat2("position", &pos.x, 0.01f);
+
+	ImGui::End();
+
+	sprite_->SetPosition(pos);
 #endif // _DEBUG
+
+
 }
